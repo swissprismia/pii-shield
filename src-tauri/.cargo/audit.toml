@@ -1,0 +1,18 @@
+# cargo-audit configuration
+# Docs: https://github.com/rustsec/rustsec/tree/main/cargo-audit#configuration
+
+[advisories]
+# Temporarily ignored advisories. Each entry MUST have a justification and be
+# revisited when the upstream dependency ships a fix.
+ignore = [
+    # quick-xml 0.39.x — pulled in transitively via `plist` (the latest release,
+    # 1.9.0, still pins `quick-xml ^0.39.2`) and `wayland-scanner`. There is no
+    # published release of these parents that depends on quick-xml >= 0.41 yet.
+    # Both advisories are denial-of-service issues triggered by maliciously
+    # crafted XML; in this desktop app quick-xml only parses trusted inputs
+    # (macOS bundle plists, Windows toast-notification XML, build-time Wayland
+    # protocol definitions), so real-world exposure is minimal.
+    # Revisit once `plist` bumps quick-xml to >= 0.41.0.
+    "RUSTSEC-2026-0194", # quick-xml: quadratic runtime on duplicate attribute names
+    "RUSTSEC-2026-0195", # quick-xml: unbounded namespace-declaration allocation (DoS)
+]
