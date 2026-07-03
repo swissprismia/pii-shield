@@ -69,7 +69,7 @@ jobs:
   # Build arm64 Python sidecar on native ARM64 runner
   build-sidecar-arm64:
     name: Build Python sidecar (arm64)
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v6
 
@@ -119,7 +119,7 @@ jobs:
   # Build macOS release binary (universal)
   build-macos:
     name: Build (macOS Universal)
-    runs-on: macos-14
+    runs-on: macos-15
     needs: [build-sidecar-arm64, build-sidecar-x86_64]
     steps:
       - uses: actions/checkout@v6
